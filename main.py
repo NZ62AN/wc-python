@@ -18,7 +18,8 @@ def main():
 
 def read_inputs(source: str):
     if source == "-":
-        return input("Enter text, then press Ctrl+D (macOS/Linux) after.\n")
+        print("Enter text, then press Ctrl+D (macOS/Linux).", file=sys.stderr)
+        return sys.stdin.read()
 
     file = Path(source)
     if not file.is_file():
